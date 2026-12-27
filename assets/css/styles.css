@@ -1729,6 +1729,106 @@ form[id] {
   margin-bottom: 0.9rem;
 }
 
+/* Owner Profile & Direct Coordination Card */
+.owner-profile-card {
+  background-color: var(--sk-white);
+  border: 1px solid var(--sk-surface-border);
+  border-radius: var(--sk-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--sk-shadow-lg);
+}
+
+.owner-profile-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.5rem 1.75rem;
+  background: linear-gradient(120deg, #0D233D 0%, #16375E 100%);
+  border-bottom: 4px solid var(--sk-orange);
+  color: var(--sk-white);
+}
+
+.owner-identity-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.owner-badge-logo {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--sk-white);
+  padding: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+}
+
+.owner-badge-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.owner-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background-color: rgba(245, 130, 32, 0.18);
+  border: 1px solid rgba(245, 130, 32, 0.55);
+  color: #FFD1A3;
+  font-family: var(--sk-font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.35rem;
+}
+
+.owner-profile-top h3,
+.owner-profile-top h2 {
+  color: var(--sk-white);
+  margin-bottom: 0.15rem;
+}
+
+.owner-profile-body {
+  padding: 1.6rem 1.75rem;
+}
+
+.owner-detail-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  background-color: var(--sk-bg-muted);
+  border: 1px solid var(--sk-surface-border);
+  border-radius: var(--sk-radius-sm);
+}
+
+.owner-detail-tile svg {
+  color: var(--sk-orange-dark-text);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+@media (max-width: 575.98px) {
+  .owner-profile-top,
+  .owner-profile-body {
+    padding: 1.25rem 1.15rem;
+  }
+  .owner-badge-logo {
+    width: 64px;
+    height: 64px;
+  }
+}
+
 /* 15. Footer */
 .site-footer {
   background-color: var(--sk-navy-deep);
