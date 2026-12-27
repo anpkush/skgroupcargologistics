@@ -1,7 +1,8 @@
 # robots.txt for SK Group Cargo Logistics
-# Update Sitemap URL below once the production domain is finalized.
+# Update Sitemap URL below (or run: node scripts/configure-domain.mjs https://YOUR-DOMAIN) once finalized.
 
 User-agent: *
 Allow: /
+Disallow: /scripts/
 
 # Sitemap: https://REPLACE_WITH_FINAL_DOMAIN/sitemap.xml

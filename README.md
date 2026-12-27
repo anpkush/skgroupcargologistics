@@ -20,12 +20,19 @@ skgroup/
 ├── robots.txt
 ├── sitemap.xml
 ├── site.webmanifest
+├── site.config.json
 ├── favicon.ico
+├── _headers                             # Cache & security headers (Netlify / Cloudflare Pages)
+├── .htaccess                            # Cache, compression & 404 routing (Apache / cPanel)
+├── vercel.json                          # Clean URLs & cache headers (Vercel)
 ├── README.md
 ├── about/index.html
 ├── contact/index.html
 ├── faq/index.html
 ├── gallery/index.html
+├── packers-and-movers-in-kamothe/index.html
+├── packers-and-movers-in-navi-mumbai/index.html
+├── packers-and-movers-in-mumbai/index.html
 ├── privacy-policy/index.html
 ├── quotation/index.html
 ├── service-areas/index.html
@@ -40,33 +47,50 @@ skgroup/
 │   ├── loading-unloading/index.html
 │   ├── local-shifting/index.html
 │   └── domestic-relocation/index.html
+├── scripts/
+│   ├── configure-domain.mjs             # Sets final domain across HTML canonicals, OG, JSON-LD, robots & sitemap
+│   ├── generate-sitemap.mjs             # Standalone sitemap.xml generator (no local server required)
+│   └── minify-assets.mjs                # Minifies CSS & JS into .min.css / .min.js bundles
 └── assets/
-    ├── css/styles.css
+    ├── css/ (styles.css + styles.min.css)
     ├── fonts/README.md
     ├── icons/
     ├── images/
-    └── js/
-        ├── analytics.js
-        ├── main.js
-        └── quotation.js
+    └── js/ (analytics.min.js, main.min.js, quotation.min.js + unminified sources)
 ```
 
 ## Pre-Launch Configuration Steps
 
 ### 1. Owner Content Confirmations
-- **Service Areas:** `service-areas/index.html` and the homepage Service Coverage section mark the 16 local/regional target locations and 8 intercity corridors as **proposed service areas** within the Mumbai to All Over India coverage. Confirm this list with the business owner before publication.
+- **Service Areas:** `service-areas/index.html` and the homepage Service Coverage section mark the proposed local target locations and 8 intercity corridors as **proposed service areas** within Mumbai to All Over India coverage. Confirm this list with the business owner before publication.
 - **Legal Pages:** Review `privacy-policy/index.html` and `terms-and-conditions/index.html` with the business owner before publishing.
 
-### 2. Final Domain Configuration (Required Before Launch)
-No domain name was invented during build. Once your production domain is finalized (for example, `https://example.com`):
-1. Update `robots.txt`: uncomment `Sitemap:` and set `https://YOUR-DOMAIN/sitemap.xml`.
-2. Update `sitemap.xml`: replace `REPLACE_WITH_FINAL_DOMAIN` with your actual domain across all `<loc>` entries.
-3. Update `<head>` across all HTML pages:
-   - Add `<link rel="canonical" href="https://YOUR-DOMAIN/...">` matching each page's exact directory URL.
-   - Add `<meta property="og:url" content="https://YOUR-DOMAIN/...">`.
-   - Convert relative `og:image` and `twitter:image` URLs to absolute `https://YOUR-DOMAIN/assets/images/hero-truck-og.jpg`.
-   - Add `"url"` and `"logo"` fields to the JSON-LD `MovingCompany`/`LocalBusiness` blocks.
-4. For `404.html`: if your hosting platform serves `404.html` directly on nested invalid paths, update relative asset/link paths in `404.html` to root-relative paths (e.g., `/assets/css/styles.css`, `/`, `/services/`) once deployed at your root domain.
+### 2. Final Domain Configuration (Single Command Before Launch)
+No dummy domain name was inserted. Once your production HTTPS domain is finalized, run:
+
+```zsh
+node scripts/configure-domain.mjs https://YOUR-ACTUAL-DOMAIN
+```
+
+This automatically updates:
+- `site.config.json`
+- `<link rel="canonical">` and `<meta property="og:url">` across all indexable HTML pages
+- Absolute `og:image`, `twitter:image`, and JSON-LD (`Organization`, `WebSite`, `LocalBusiness`, `MovingCompany`, `BreadcrumbList`) URLs
+- `robots.txt` (`Sitemap: https://YOUR-ACTUAL-DOMAIN/sitemap.xml`)
+- `sitemap.xml` (automatically regenerated from all indexable pages, excluding `404.html`)
+
+You can also regenerate `sitemap.xml` anytime after adding or removing pages without starting a server:
+
+```zsh
+node scripts/generate-sitemap.mjs
+```
+
+### 3. Asset Minification
+If you edit `assets/css/styles.css` or any JS file under `assets/js/`, rebuild minified bundles with:
+
+```zsh
+node scripts/minify-assets.mjs
+```
 
 ### 3. Analytics & Conversion Tracking Setup (Disabled by Default)
 All external trackers in `assets/js/analytics.js` remain **disabled** (`enabled: false`) with zero dummy IDs.

@@ -63,6 +63,48 @@ body {
   }
 }
 
+/* Mobile-first ultra-small viewport refinements (320px - 414px) */
+@media (max-width: 413.98px) {
+  .top-info-bar {
+    font-size: 0.78rem;
+  }
+  .top-info-items {
+    gap: 0.35rem 0.9rem;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-actions .btn-sk-primary,
+  .hero-actions .btn-sk-outline-light {
+    width: 100%;
+    min-height: 46px;
+  }
+  .mobile-sticky-bar {
+    padding: 0.42rem 0.4rem calc(0.42rem + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-sticky-grid {
+    gap: 0.35rem;
+  }
+  .mobile-sticky-btn {
+    font-size: 0.76rem;
+    padding: 0.4rem 0.3rem;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .brand-logo-img {
+    height: 42px;
+  }
+  .hero-title {
+    font-size: 1.72rem;
+  }
+  .mobile-sticky-btn {
+    font-size: 0.72rem;
+  }
+}
+
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6 {
   font-family: var(--sk-font-heading);
@@ -477,10 +519,23 @@ div[id].scroll-anchor {
 }
 
 /* Smooth Mobile Nav Drawer */
-@media (max-width: 1199.98px) {
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .brand-logo-img {
+    height: 50px;
+  }
   .navbar-sk .nav-link {
-    font-size: 0.88rem;
-    padding: 0.45rem 0.55rem;
+    font-size: 0.82rem;
+    padding: 0.42rem 0.48rem;
+  }
+  .navbar-sk .btn-sk-primary {
+    font-size: 0.82rem;
+    padding: 0.65rem 0.95rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .hero-section {
+    min-height: 670px;
   }
 }
 
@@ -579,9 +634,10 @@ div[id].scroll-anchor {
 .hero-content {
   position: relative;
   z-index: 2;
-  padding: 4rem 0;
-  max-width: 650px;
+  padding: 3.5rem 0;
+  max-width: 660px;
   color: var(--sk-white);
+  overflow-wrap: break-word;
 }
 
 .hero-badge {
@@ -739,6 +795,15 @@ div[id].scroll-anchor {
   background: var(--sk-white);
   padding: 4px;
   box-shadow: 0 8px 24px rgba(9, 27, 48, 0.25);
+}
+
+@media (max-width: 413.98px) {
+  .about-brand-seal {
+    width: 72px;
+    height: 72px;
+    bottom: 10px;
+    right: 10px;
+  }
 }
 
 .about-brand-seal img {

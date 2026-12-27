@@ -1,0 +1,5 @@
+{
+  "domain": "",
+  "siteName": "SK Group Cargo Logistics",
+  "notes": "Set 'domain' to your live HTTPS URL (for example, 'https://yourdomain.com') or run 'node scripts/configure-domain.mjs https://yourdomain.com' to finalize canonical URLs, Open Graph tags, JSON-LD, robots.txt, and sitemap.xml."
+}
