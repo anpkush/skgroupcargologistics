@@ -1,8 +1,11 @@
 /**
- * SK Group Cargo Logistics — Core Navigation, Accordion Fallback, Gallery & UI
+ * SK Group Cargo Logistics — Navigation, 60s Quote Popup, Gallery & Interactive UI
  */
 (function (window, document) {
   'use strict';
+
+  var POPUP_SHOWN_KEY = 'sk_popup_shown_v1';
+  var QUOTE_COMPLETED_KEY = 'sk_quote_completed_v1';
 
   function initStickyHeader() {
     var header = document.querySelector('.site-header');
@@ -10,11 +13,7 @@
       return;
     }
     var onScroll = function () {
-      if (window.scrollY > 24) {
-        header.classList.add('is-scrolled');
-      } else {
-        header.classList.remove('is-scrolled');
-      }
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -75,7 +74,6 @@
   }
 
   function initAccordionFallback() {
-    // Provides smooth accordion toggling even if Bootstrap JS CDN is blocked/offline
     document.addEventListener('click', function (event) {
       if (window.bootstrap && window.bootstrap.Collapse) {
         return;
@@ -184,6 +182,138 @@
     });
   }
 
+  function initSixtySecondQuotePopup() {
+    var modal = document.getElementById('skQuotePopup');
+    if (!modal) {
+      return;
+    }
+    var closeBtns = modal.querySelectorAll('.js-popup-close');
+    var firstInput = modal.querySelector('input[name="fullName"]');
+    var lastFocused = null;
+    var lastOtherFormActivity = 0;
+
+    function safeGetSession(key) {
+      try {
+        return window.sessionStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeSetSession(key, val) {
+      try {
+        window.sessionStorage.setItem(key, val);
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function isUserInteractingWithOtherForm() {
+      var active = document.activeElement;
+      if (active && !modal.contains(active) && active.closest('form, input, select, textarea')) {
+        return true;
+      }
+      if (Date.now() - lastOtherFormActivity < 20000) {
+        return true;
+      }
+      var otherForms = document.querySelectorAll('form:not(#popup-quote-form)');
+      for (var i = 0; i < otherForms.length; i++) {
+        var fields = otherForms[i].querySelectorAll('input, textarea');
+        for (var j = 0; j < fields.length; j++) {
+          if ((fields[j].value || '').trim().length > 0) {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function openPopup() {
+      if (safeGetSession(POPUP_SHOWN_KEY) === '1' || safeGetSession(QUOTE_COMPLETED_KEY) === '1') {
+        return;
+      }
+      if (isUserInteractingWithOtherForm()) {
+        return;
+      }
+      var lightbox = document.getElementById('skLightbox');
+      if (lightbox && lightbox.classList.contains('is-open')) {
+        return;
+      }
+      safeSetSession(POPUP_SHOWN_KEY, '1');
+      lastFocused = document.activeElement;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      if (window.SKTracking) {
+        window.SKTracking.track('popup_shown', { page: window.location.pathname });
+      }
+      if (firstInput) {
+        window.setTimeout(function () {
+          firstInput.focus();
+        }, 60);
+      }
+    }
+
+    function closePopup(reason) {
+      if (!modal.classList.contains('is-open')) {
+        return;
+      }
+      safeSetSession(POPUP_SHOWN_KEY, '1');
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      if (window.SKTracking) {
+        window.SKTracking.track('popup_closed', { reason: reason || 'dismiss', page: window.location.pathname });
+      }
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus();
+      }
+    }
+
+    document.addEventListener('input', function (event) {
+      if (event.target.closest('form') && !modal.contains(event.target)) {
+        lastOtherFormActivity = Date.now();
+      }
+    });
+
+    document.addEventListener('focusin', function (event) {
+      if (event.target.closest('form') && !modal.contains(event.target)) {
+        lastOtherFormActivity = Date.now();
+      }
+    });
+
+    document.addEventListener('sk:quote-completed', function () {
+      safeSetSession(POPUP_SHOWN_KEY, '1');
+    });
+
+    Array.prototype.forEach.call(closeBtns, function (btn) {
+      btn.addEventListener('click', function () {
+        closePopup('close_button');
+      });
+    });
+
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) {
+        closePopup('backdrop');
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+        closePopup('escape_key');
+      }
+    });
+
+    if (safeGetSession(POPUP_SHOWN_KEY) !== '1' && safeGetSession(QUOTE_COMPLETED_KEY) !== '1') {
+      var scheduleTimer = function () {
+        window.setTimeout(openPopup, 60000);
+      };
+      if (document.readyState === 'complete') {
+        scheduleTimer();
+      } else {
+        window.addEventListener('load', scheduleTimer, { once: true });
+      }
+    }
+  }
+
   function setDynamicYear() {
     var yearNodes = document.querySelectorAll('.js-current-year');
     var year = String(new Date().getFullYear());
@@ -199,6 +329,7 @@
     initAccordionFallback();
     initGalleryFilters();
     initGalleryLightbox();
+    initSixtySecondQuotePopup();
     setDynamicYear();
   });
 })(window, document);

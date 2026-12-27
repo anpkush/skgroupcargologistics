@@ -1,8 +1,6 @@
 /**
  * SK Group Cargo Logistics — Analytics & Conversion Integration Hook
- *
- * All external tags remain disabled until real IDs are configured AND explicit
- * user consent is granted via SKTracking.setConsent(true) or your CMP.
+ * All external tags remain disabled until real IDs are configured AND consent is granted.
  */
 (function (window, document) {
   'use strict';
@@ -19,10 +17,7 @@
     metaPixelId: ''
   };
 
-  var loadedProviders = {
-    gtag: false,
-    meta: false
-  };
+  var loadedProviders = { gtag: false, meta: false };
 
   function hasConsent() {
     if (!window.SK_TRACKING_CONFIG.requireConsent) {
@@ -50,14 +45,12 @@
       window.dataLayer.push(arguments);
     };
     window.gtag('js', new Date());
-
     if (cfg.ga4MeasurementId) {
       window.gtag('config', cfg.ga4MeasurementId);
     }
     if (cfg.googleAdsId) {
       window.gtag('config', cfg.googleAdsId);
     }
-
     var script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(primaryId);
@@ -104,14 +97,15 @@
     if (!cfg.enabled || !hasConsent()) {
       return;
     }
-
     loadGoogleTagsIfReady();
     loadMetaPixelIfReady();
 
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, payload);
       if (
-        eventName === 'quotation_whatsapp_handoff' &&
+        (eventName === 'quotation_whatsapp_handoff' ||
+          eventName === 'hero_quote_whatsapp_handoff' ||
+          eventName === 'popup_quote_whatsapp_handoff') &&
         cfg.googleAdsId &&
         cfg.googleAdsQuoteConversionLabel
       ) {
@@ -122,9 +116,9 @@
     }
 
     if (typeof window.fbq === 'function') {
-      if (eventName === 'quotation_whatsapp_handoff') {
+      if (eventName.indexOf('whatsapp_handoff') !== -1) {
         window.fbq('track', 'Lead', payload);
-      } else if (eventName === 'phone_click' || eventName === 'whatsapp_click') {
+      } else if (eventName.indexOf('phone') !== -1 || eventName.indexOf('call') !== -1 || eventName.indexOf('whatsapp') !== -1) {
         window.fbq('track', 'Contact', payload);
       } else {
         window.fbq('trackCustom', eventName, payload);
@@ -136,7 +130,7 @@
     try {
       window.localStorage.setItem(CONSENT_STORAGE_KEY, granted ? 'granted' : 'denied');
     } catch (e) {
-      // Ignore storage access errors in restricted browsing modes
+      // Ignore storage access errors
     }
     if (granted) {
       loadGoogleTagsIfReady();

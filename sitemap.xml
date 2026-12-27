@@ -1,132 +1,128 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  DOMAIN CONFIGURATION REQUIRED:
-  Run "node scripts/configure-domain.mjs https://YOUR-DOMAIN" (or set "domain" in site.config.json
-  and run "node scripts/generate-sitemap.mjs") once your final domain is confirmed.
--->
+<!-- Generated for https://skgroupcargologistics.netlify.app by scripts/generate-sitemap.mjs -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/about/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/about/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/contact/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/contact/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/faq/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/faq/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/gallery/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/gallery/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/packers-and-movers-in-kamothe/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/packers-and-movers-in-kamothe/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/packers-and-movers-in-mumbai/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/packers-and-movers-in-mumbai/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/packers-and-movers-in-navi-mumbai/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/packers-and-movers-in-navi-mumbai/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/privacy-policy/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/privacy-policy/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/quotation/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/quotation/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/service-areas/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/service-areas/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/services/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/services/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/services/bike-transportation/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/services/bike-transportation/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/services/car-transportation/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/services/car-transportation/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/services/domestic-relocation/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/services/domestic-relocation/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/services/household-shifting/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/services/household-shifting/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/services/loading-unloading/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/services/loading-unloading/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/services/local-shifting/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/services/local-shifting/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/services/office-relocation/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/services/office-relocation/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/services/packing-moving/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/services/packing-moving/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://REPLACE_WITH_FINAL_DOMAIN/terms-and-conditions/</loc>
+    <loc>https://skgroupcargologistics.netlify.app/terms-and-conditions/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

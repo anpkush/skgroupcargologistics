@@ -1,10 +1,12 @@
 /**
- * SK Group Cargo Logistics — Quotation Form Validation & WhatsApp Message Builder
+ * SK Group Cargo Logistics — Quotation Validation & WhatsApp Message Builder
+ * Supports Hero 6-field form, 60-second Popup 4-field form, and Full 8-field form.
  */
 (function (window, document) {
   'use strict';
 
   var WHATSAPP_NUMBER = '917470918225';
+  var COMPLETED_KEY = 'sk_quote_completed_v1';
 
   function formatTodayISO() {
     var now = new Date();
@@ -25,6 +27,15 @@
     return parts[2] + '-' + parts[1] + '-' + parts[0];
   }
 
+  function markQuoteCompleted() {
+    try {
+      window.sessionStorage.setItem(COMPLETED_KEY, '1');
+    } catch (e) {
+      // Ignore storage access errors
+    }
+    document.dispatchEvent(new CustomEvent('sk:quote-completed'));
+  }
+
   function validateField(field) {
     var value = (field.value || '').trim();
     var name = field.getAttribute('name');
@@ -40,11 +51,10 @@
       }
     } else if (name === 'email' && value) {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
-        errorMsg = 'Please enter a valid email address or leave this optional field blank.';
+        errorMsg = 'Please enter a valid email address or leave this blank.';
       }
-    } else if (name === 'shiftingDate' && value) {
-      var today = formatTodayISO();
-      if (value < today) {
+    } else if ((name === 'shiftingDate' || name === 'preferredDate') && value) {
+      if (value < formatTodayISO()) {
         errorMsg = 'Please select today or a future shifting date.';
       }
     }
@@ -73,25 +83,37 @@
       'Hello SK Group Cargo Logistics,',
       'I would like to request a free quotation.',
       'Name: ' + data.fullName,
-      'Mobile: ' + data.mobile,
-      'Email: ' + (data.email || 'Not provided'),
-      'Shifting Type: ' + data.shiftingType,
-      'Pickup Location: ' + data.pickupLocation,
-      'Drop Location: ' + data.dropLocation,
-      'Shifting Date: ' + formatDisplayDate(data.shiftingDate),
-      'Additional Requirements: ' + (data.requirements || 'None'),
-      'Please share the estimated quotation.'
+      'Mobile: ' + data.mobile
     ];
+
+    if (data.hasEmailField) {
+      lines.push('Email: ' + (data.email || 'Not provided'));
+    }
+    if (data.shiftingType) {
+      lines.push('Shifting Type: ' + data.shiftingType);
+    }
+
+    lines.push('Pickup Location: ' + data.pickupLocation);
+    lines.push('Drop Location: ' + data.dropLocation);
+
+    if (data.shiftingDate) {
+      lines.push('Shifting Date: ' + formatDisplayDate(data.shiftingDate));
+    }
+    if (data.hasRequirementsField) {
+      lines.push('Additional Requirements: ' + (data.requirements || 'None'));
+    }
+
+    lines.push('Please share the estimated quotation.');
     return lines.join('\n');
   }
 
   function initQuotationForm(form) {
-    var dateInput = form.querySelector('input[name="shiftingDate"]');
+    var formSource = form.getAttribute('data-form-source') || 'page';
+    var dateInput = form.querySelector('input[name="shiftingDate"], input[name="preferredDate"]');
     if (dateInput) {
       dateInput.setAttribute('min', formatTodayISO());
     }
 
-    // Pre-select Shifting Type if ?service=... is supplied
     var selectEl = form.querySelector('select[name="shiftingType"]');
     if (selectEl) {
       try {
@@ -105,7 +127,7 @@
           });
         }
       } catch (e) {
-        // Ignore malformed URL query parameters
+        // Ignore query parameter errors
       }
     }
 
@@ -115,7 +137,10 @@
       field.addEventListener('focus', function () {
         if (!trackedStart && window.SKTracking) {
           trackedStart = true;
-          window.SKTracking.track('quotation_form_start', { page: window.location.pathname });
+          window.SKTracking.track(formSource + '_quote_start', {
+            source: formSource,
+            page: window.location.pathname
+          });
         }
       });
       field.addEventListener('blur', function () {
@@ -152,22 +177,29 @@
         return;
       }
 
+      var emailEl = form.querySelector('[name="email"]');
+      var typeEl = form.querySelector('[name="shiftingType"]');
+      var dateEl = form.querySelector('[name="shiftingDate"], [name="preferredDate"]');
+      var reqEl = form.querySelector('[name="requirements"]');
+
       var data = {
         fullName: form.querySelector('[name="fullName"]').value.trim(),
         mobile: form.querySelector('[name="mobile"]').value.trim(),
-        email: form.querySelector('[name="email"]').value.trim(),
-        shiftingType: form.querySelector('[name="shiftingType"]').value.trim(),
+        hasEmailField: Boolean(emailEl),
+        email: emailEl ? emailEl.value.trim() : '',
+        shiftingType: typeEl ? typeEl.value.trim() : '',
         pickupLocation: form.querySelector('[name="pickupLocation"]').value.trim(),
         dropLocation: form.querySelector('[name="dropLocation"]').value.trim(),
-        shiftingDate: form.querySelector('[name="shiftingDate"]').value.trim(),
-        requirements: form.querySelector('[name="requirements"]').value.trim()
+        shiftingDate: dateEl ? dateEl.value.trim() : '',
+        hasRequirementsField: Boolean(reqEl),
+        requirements: reqEl ? reqEl.value.trim() : ''
       };
 
       var message = buildWhatsAppMessage(data);
       var waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
 
-      var container = form.closest('.quotation-form-pane') || form.parentElement;
-      var handoffBox = container.querySelector('.whatsapp-handoff-box');
+      var container = form.closest('.sk-quote-container, .quotation-form-pane, .sk-popup-card') || form.parentElement;
+      var handoffBox = container ? container.querySelector('.whatsapp-handoff-box') : null;
       if (handoffBox) {
         var previewEl = handoffBox.querySelector('.whatsapp-preview-msg');
         var directLink = handoffBox.querySelector('.whatsapp-direct-link');
@@ -180,9 +212,15 @@
         handoffBox.classList.add('is-visible');
       }
 
+      markQuoteCompleted();
+
       if (window.SKTracking) {
-        window.SKTracking.track('quotation_whatsapp_handoff', {
-          shifting_type: data.shiftingType,
+        var eventName = formSource === 'hero'
+          ? 'hero_quote_whatsapp_handoff'
+          : (formSource === 'popup' ? 'popup_quote_whatsapp_handoff' : 'quotation_whatsapp_handoff');
+        window.SKTracking.track(eventName, {
+          source: formSource,
+          shifting_type: data.shiftingType || 'General Quote',
           page: window.location.pathname
         });
       }

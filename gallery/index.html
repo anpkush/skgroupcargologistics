@@ -8,7 +8,8 @@
   <meta name="theme-color" content="#102B49">
   <meta name="robots" content="index, follow">
   <meta name="sk-page-path" content="gallery/">
-  <!-- DOMAIN_CONFIG: Run "node scripts/configure-domain.mjs https://YOUR-DOMAIN" once final domain is confirmed -->
+    <link rel="canonical" href="https://skgroupcargologistics.netlify.app/gallery/">
+  <meta property="og:url" content="https://skgroupcargologistics.netlify.app/gallery/">
   <!-- ANALYTICS_CONFIG: Add Google Search Console verification meta tag here after property setup -->
 
   <!-- Open Graph Metadata -->
@@ -17,18 +18,19 @@
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="Operations & Fleet Gallery | SK Group Cargo Logistics">
   <meta property="og:description" content="Browse realistic photos of SK Group Cargo Logistics packing, household wrapping, office shifting, car carriers, two-wheeler foam protection, and container fleet.">
-  <meta property="og:image" content="../assets/images/hero-truck-og.jpg">
+  <meta property="og:image" content="https://skgroupcargologistics.netlify.app/assets/images/hero-truck-og.jpg">
   <meta property="og:image:alt" content="SK Group Cargo Logistics cargo truck serving Mumbai to All Over India">
 
   <!-- Twitter Card Metadata -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Operations & Fleet Gallery | SK Group Cargo Logistics">
   <meta name="twitter:description" content="Browse realistic photos of SK Group Cargo Logistics packing, household wrapping, office shifting, car carriers, two-wheeler foam protection, and container fleet.">
-  <meta name="twitter:image" content="../assets/images/hero-truck-og.jpg">
+  <meta name="twitter:image" content="https://skgroupcargologistics.netlify.app/assets/images/hero-truck-og.jpg">
   <meta name="twitter:image:alt" content="SK Group Cargo Logistics cargo truck serving Mumbai to All Over India">
 
   <!-- Favicons & Web App Icons -->
   <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo-circular.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
@@ -71,7 +73,9 @@
           "Hindi",
           "Marathi"
         ]
-      }
+      },
+      "url": "https://skgroupcargologistics.netlify.app/",
+      "logo": "https://skgroupcargologistics.netlify.app/assets/images/logo-circular.png"
     },
     {
       "@type": "WebSite",
@@ -81,7 +85,8 @@
       "publisher": {
         "@id": "#organization"
       },
-      "inLanguage": "en-IN"
+      "inLanguage": "en-IN",
+      "url": "https://skgroupcargologistics.netlify.app/"
     },
     {
       "@type": [
@@ -135,7 +140,9 @@
           "Hindi",
           "Marathi"
         ]
-      }
+      },
+      "url": "https://skgroupcargologistics.netlify.app/",
+      "image": "https://skgroupcargologistics.netlify.app/assets/images/hero-truck-og.jpg"
     },
     {
       "@type": "BreadcrumbList",
@@ -144,12 +151,14 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Home"
+          "name": "Home",
+          "item": "https://skgroupcargologistics.netlify.app/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Gallery"
+          "name": "Gallery",
+          "item": "https://skgroupcargologistics.netlify.app/gallery/"
         }
       ]
     }
@@ -165,11 +174,11 @@
     <div class="container">
       <div class="info-inner">
         <div class="top-info-items">
-          <a class="top-info-link" href="tel:+917470918225">
+          <a class="top-info-link" href="tel:+917470918225" data-track-event="top_bar_call_click">
             <span class="top-info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.5 4.5H9.2L10.9 8.7L8.7 10.2C9.8 12.4 11.6 14.2 13.8 15.3L15.3 13.1L19.5 14.8V18.5C19.5 19.33 18.83 20 18 20C10.82 20 4 13.18 4 6C4 5.17 4.67 4.5 5.5 4.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <span>+91 7470918225</span>
           </a>
-          <a class="top-info-link" href="mailto:skgroup8120@gmail.com">
+          <a class="top-info-link" href="mailto:skgroup8120@gmail.com" data-track-event="top_bar_email_click">
             <span class="top-info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 7L12 12.8L19.5 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <span>skgroup8120@gmail.com</span>
           </a>
@@ -187,10 +196,7 @@
     <nav class="navbar navbar-expand-lg navbar-sk" aria-label="Main Navigation">
       <div class="container">
         <a class="brand-logo-link" href="../">
-          <picture>
-            <source srcset="../assets/images/logo-horizontal-sm.webp" type="image/webp">
-            <img class="brand-logo-img" src="../assets/images/logo-horizontal.png" alt="SK Group Cargo Logistics — Your Trusted Moving & Logistics Partner" width="540" height="308" decoding="async">
-          </picture>
+          <img class="brand-logo-img" src="../assets/images/logo-horizontal.svg" alt="SK Group Cargo Logistics — Your Trusted Moving & Logistics Partner" width="566" height="168" decoding="async">
         </a>
 
         <button class="navbar-toggler-sk d-lg-none js-nav-toggle" type="button" aria-controls="primaryNavDrawer" aria-expanded="false" aria-label="Toggle navigation menu">
@@ -395,10 +401,7 @@
       <div class="row g-4">
         <div class="col-lg-4 col-md-6">
           <a class="footer-logo-card" href="../">
-            <picture>
-              <source srcset="../assets/images/logo-horizontal-sm.webp" type="image/webp">
-              <img src="../assets/images/logo-horizontal.png" alt="SK Group Cargo Logistics — Your Trusted Moving & Logistics Partner" width="540" height="308" loading="lazy" decoding="async">
-            </picture>
+            <img src="../assets/images/logo-horizontal.svg" alt="SK Group Cargo Logistics — Your Trusted Moving & Logistics Partner" width="566" height="168" loading="lazy" decoding="async">
           </a>
           <p class="mb-2" style="color: #FFFFFF; font-weight: 600;">Your Trusted Moving & Logistics Partner</p>
           <p class="small mb-2">Kamothe, Juhi Gaon, Hanuman Mandir, Gala No. 4, Near Mansarovar Railway Station.</p>
@@ -457,23 +460,104 @@
     </div>
   </footer>
 
+  <!-- Desktop Floating Contact Dock -->
+  <aside class="desktop-floating-dock d-none d-lg-flex" aria-label="Quick Contact Actions">
+    <a class="floating-pill-btn floating-pill-wa" href="https://wa.me/917470918225" target="_blank" rel="noopener noreferrer" data-track-event="floating_whatsapp_click">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5C7.3 3.5 3.5 7.3 3.5 12C3.5 13.65 3.98 15.19 4.8 16.5L3.8 20.2L7.6 19.22C8.87 19.97 10.38 20.5 12 20.5C16.7 20.5 20.5 16.7 20.5 12C20.5 7.3 16.7 3.5 12 3.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 8.9C9.4 8.9 9.65 8.9 9.82 9.3L10.45 10.82C10.55 11.06 10.48 11.24 10.33 11.42L9.82 12C10.42 13.05 11.25 13.88 12.3 14.48L12.88 13.97C13.06 13.82 13.24 13.75 13.48 13.85L15 14.48C15.4 14.65 15.4 14.9 15.4 15.1C15.4 15.85 14.78 16.5 14.02 16.5C11.1 16.5 7.8 13.2 7.8 10.28C7.8 9.52 8.45 8.9 9.2 8.9Z" fill="currentColor"/></svg>
+      <span>WhatsApp Us</span>
+    </a>
+    <a class="floating-pill-btn floating-pill-call" href="tel:+917470918225" data-track-event="floating_call_click">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.5 4.5H9.2L10.9 8.7L8.7 10.2C9.8 12.4 11.6 14.2 13.8 15.3L15.3 13.1L19.5 14.8V18.5C19.5 19.33 18.83 20 18 20C10.82 20 4 13.18 4 6C4 5.17 4.67 4.5 5.5 4.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Call Now</span>
+    </a>
+  </aside>
+
   <!-- Mobile-Only Sticky Bottom Action Bar -->
   <nav class="mobile-sticky-bar d-lg-none" aria-label="Mobile Quick Actions">
     <div class="mobile-sticky-grid">
-      <a class="mobile-sticky-btn mobile-sticky-call" href="tel:+917470918225">
+      <a class="mobile-sticky-btn mobile-sticky-call" href="tel:+917470918225" data-track-event="sticky_call_click">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.5 4.5H9.2L10.9 8.7L8.7 10.2C9.8 12.4 11.6 14.2 13.8 15.3L15.3 13.1L19.5 14.8V18.5C19.5 19.33 18.83 20 18 20C10.82 20 4 13.18 4 6C4 5.17 4.67 4.5 5.5 4.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>Call Now</span>
       </a>
-      <a class="mobile-sticky-btn mobile-sticky-wa" href="https://wa.me/917470918225" target="_blank" rel="noopener noreferrer">
+      <a class="mobile-sticky-btn mobile-sticky-wa" href="https://wa.me/917470918225" target="_blank" rel="noopener noreferrer" data-track-event="sticky_whatsapp_click">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5C7.3 3.5 3.5 7.3 3.5 12C3.5 13.65 3.98 15.19 4.8 16.5L3.8 20.2L7.6 19.22C8.87 19.97 10.38 20.5 12 20.5C16.7 20.5 20.5 16.7 20.5 12C20.5 7.3 16.7 3.5 12 3.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 8.9C9.4 8.9 9.65 8.9 9.82 9.3L10.45 10.82C10.55 11.06 10.48 11.24 10.33 11.42L9.82 12C10.42 13.05 11.25 13.88 12.3 14.48L12.88 13.97C13.06 13.82 13.24 13.75 13.48 13.85L15 14.48C15.4 14.65 15.4 14.9 15.4 15.1C15.4 15.85 14.78 16.5 14.02 16.5C11.1 16.5 7.8 13.2 7.8 10.28C7.8 9.52 8.45 8.9 9.2 8.9Z" fill="currentColor"/></svg>
         <span>WhatsApp</span>
       </a>
-      <a class="mobile-sticky-btn mobile-sticky-quote" href="../quotation/#quote-section" data-track-event="mobile_sticky_quote_click">
+      <a class="mobile-sticky-btn mobile-sticky-quote" href="../quotation/#quote-section" data-track-event="sticky_quote_click">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5H15L18.5 8V19.5C18.5 20.05 18.05 20.5 17.5 20.5H7C6.45 20.5 6 20.05 6 19.5V5.5C6 4.95 6.45 4.5 7 4.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.5 11.5H15M9.5 15H13.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
         <span>Get Quote</span>
       </a>
     </div>
   </nav>
+  <!-- 60-Second Automatic Quotation Popup -->
+  <div class="sk-popup-backdrop" id="skQuotePopup" role="dialog" aria-modal="true" aria-labelledby="skQuotePopupTitle" aria-hidden="true">
+    <div class="sk-popup-card">
+      <div class="sk-popup-head">
+        <div>
+          <span class="section-eyebrow mb-1">Free Moving Estimate</span>
+          <h2 class="h4 mb-1" id="skQuotePopupTitle">Planning Your Move?</h2>
+          <p class="small text-muted mb-0">Get a free quotation for your next relocation.</p>
+        </div>
+        <button class="sk-popup-close js-popup-close" type="button" aria-label="Close quotation popup">&times;</button>
+      </div>
+      <div class="sk-popup-body">
+        <form class="js-quotation-form" id="popup-quote-form" data-form-source="popup" novalidate>
+          <div class="row g-2 g-sm-3">
+            <div class="col-12">
+              <label class="sk-form-label" for="popup-fullName">Full Name <span class="sk-required">*</span></label>
+              <input class="sk-input" id="popup-fullName" name="fullName" type="text" autocomplete="name" placeholder="Enter your full name" required data-error-required="Please enter your full name.">
+              <div class="sk-field-error" role="alert"></div>
+            </div>
+            <div class="col-12">
+              <label class="sk-form-label" for="popup-mobile">Mobile Number <span class="sk-required">*</span></label>
+              <input class="sk-input" id="popup-mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98XXXXXXXX" required data-error-required="Please enter your mobile number.">
+              <div class="sk-field-error" role="alert"></div>
+            </div>
+            <div class="col-sm-6">
+              <label class="sk-form-label" for="popup-pickup">Pickup Location <span class="sk-required">*</span></label>
+              <input class="sk-input" id="popup-pickup" name="pickupLocation" type="text" placeholder="e.g., Kamothe" required data-error-required="Enter pickup location.">
+              <div class="sk-field-error" role="alert"></div>
+            </div>
+            <div class="col-sm-6">
+              <label class="sk-form-label" for="popup-drop">Drop Location <span class="sk-required">*</span></label>
+              <input class="sk-input" id="popup-drop" name="dropLocation" type="text" placeholder="e.g., Pune / Delhi" required data-error-required="Enter drop location.">
+              <div class="sk-field-error" role="alert"></div>
+            </div>
+            <div class="col-12 pt-1">
+              <button class="btn-sk-primary w-100" type="submit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5H15L18.5 8V19.5C18.5 20.05 18.05 20.5 17.5 20.5H7C6.45 20.5 6 20.05 6 19.5V5.5C6 4.95 6.45 4.5 7 4.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.5 11.5H15M9.5 15H13.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                <span>Get Free Quote</span>
+              </button>
+            </div>
+            <div class="col-6">
+              <a class="btn-sk-navy w-100 btn-sm py-2" href="tel:+917470918225" data-track-event="popup_call_click">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.5 4.5H9.2L10.9 8.7L8.7 10.2C9.8 12.4 11.6 14.2 13.8 15.3L15.3 13.1L19.5 14.8V18.5C19.5 19.33 18.83 20 18 20C10.82 20 4 13.18 4 6C4 5.17 4.67 4.5 5.5 4.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Call Now</span>
+              </a>
+            </div>
+            <div class="col-6">
+              <a class="btn-sk-whatsapp w-100 btn-sm py-2" href="https://wa.me/917470918225" target="_blank" rel="noopener noreferrer" data-track-event="popup_whatsapp_click">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5C7.3 3.5 3.5 7.3 3.5 12C3.5 13.65 3.98 15.19 4.8 16.5L3.8 20.2L7.6 19.22C8.87 19.97 10.38 20.5 12 20.5C16.7 20.5 20.5 16.7 20.5 12C20.5 7.3 16.7 3.5 12 3.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 8.9C9.4 8.9 9.65 8.9 9.82 9.3L10.45 10.82C10.55 11.06 10.48 11.24 10.33 11.42L9.82 12C10.42 13.05 11.25 13.88 12.3 14.48L12.88 13.97C13.06 13.82 13.24 13.75 13.48 13.85L15 14.48C15.4 14.65 15.4 14.9 15.4 15.1C15.4 15.85 14.78 16.5 14.02 16.5C11.1 16.5 7.8 13.2 7.8 10.28C7.8 9.52 8.45 8.9 9.2 8.9Z" fill="currentColor"/></svg>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </form>
+
+        <div class="whatsapp-handoff-box" role="status" aria-live="polite">
+          <strong class="d-block text-dark mb-1">Quotation Message Ready — Send in WhatsApp</strong>
+          <p class="small text-muted mb-2">
+            Your enquiry is <strong>only sent after you tap Send inside WhatsApp</strong>.
+          </p>
+          <pre class="whatsapp-preview-msg"></pre>
+          <a class="btn-sk-whatsapp w-100 whatsapp-direct-link" href="https://wa.me/917470918225" target="_blank" rel="noopener noreferrer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5C7.3 3.5 3.5 7.3 3.5 12C3.5 13.65 3.98 15.19 4.8 16.5L3.8 20.2L7.6 19.22C8.87 19.97 10.38 20.5 12 20.5C16.7 20.5 20.5 16.7 20.5 12C20.5 7.3 16.7 3.5 12 3.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 8.9C9.4 8.9 9.65 8.9 9.82 9.3L10.45 10.82C10.55 11.06 10.48 11.24 10.33 11.42L9.82 12C10.42 13.05 11.25 13.88 12.3 14.48L12.88 13.97C13.06 13.82 13.24 13.75 13.48 13.85L15 14.48C15.4 14.65 15.4 14.9 15.4 15.1C15.4 15.85 14.78 16.5 14.02 16.5C11.1 16.5 7.8 13.2 7.8 10.28C7.8 9.52 8.45 8.9 9.2 8.9Z" fill="currentColor"/></svg>
+            <span>Open Prepared Message in WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Image Lightbox Modal -->
   <div class="sk-lightbox" id="skLightbox" role="dialog" aria-modal="true" aria-labelledby="skLightboxTitle" aria-hidden="true">
@@ -491,6 +575,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
   <script src="../assets/js/analytics.min.js" defer></script>
+  <script src="../assets/js/quotation.min.js" defer></script>
   <script src="../assets/js/main.min.js" defer></script>
 </body>
 </html>
