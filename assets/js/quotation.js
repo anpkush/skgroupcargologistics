@@ -1,6 +1,5 @@
 /**
- * SK Group Cargo Logistics — Quotation Validation & WhatsApp Message Builder
- * Supports Hero 6-field form, 60-second Popup 4-field form, and Full 8-field form.
+ * SK Group Cargo Logistics — Quotation Validation, Current Location Helper & WhatsApp Builder
  */
 (function (window, document) {
   'use strict';
@@ -36,10 +35,16 @@
     document.dispatchEvent(new CustomEvent('sk:quote-completed'));
   }
 
+  function findFieldWrapper(field) {
+    return (field.closest && field.closest('.sk-field-col')) || (field.parentElement && field.parentElement.classList && field.parentElement.classList.contains('sk-input-group') ? field.parentElement.parentElement : field.parentElement);
+  }
+
   function validateField(field) {
     var value = (field.value || '').trim();
     var name = field.getAttribute('name');
-    var errorEl = field.parentElement ? field.parentElement.querySelector('.sk-field-error') : null;
+    var wrapper = findFieldWrapper(field);
+    var group = field.closest ? field.closest('.sk-input-group') : null;
+    var errorEl = wrapper ? wrapper.querySelector('.sk-field-error') : null;
     var errorMsg = '';
 
     if (field.hasAttribute('required') && !value) {
@@ -61,6 +66,9 @@
 
     if (errorMsg) {
       field.classList.add('is-invalid');
+      if (group) {
+        group.classList.add('is-invalid');
+      }
       field.setAttribute('aria-invalid', 'true');
       if (errorEl) {
         errorEl.textContent = errorMsg;
@@ -70,12 +78,24 @@
     }
 
     field.classList.remove('is-invalid');
+    if (group) {
+      group.classList.remove('is-invalid');
+    }
     field.removeAttribute('aria-invalid');
     if (errorEl) {
       errorEl.textContent = '';
       errorEl.classList.remove('is-visible');
     }
     return true;
+  }
+
+  function normalizeMobileForMessage(rawMobile, hasPrefixAddon) {
+    var trimmed = rawMobile.trim();
+    var digits = trimmed.replace(/[\s\-()+]/g, '');
+    if (hasPrefixAddon && /^\d{10}$/.test(digits)) {
+      return '+91 ' + digits;
+    }
+    return trimmed;
   }
 
   function buildWhatsAppMessage(data) {
@@ -96,8 +116,8 @@
     lines.push('Pickup Location: ' + data.pickupLocation);
     lines.push('Drop Location: ' + data.dropLocation);
 
-    if (data.shiftingDate) {
-      lines.push('Shifting Date: ' + formatDisplayDate(data.shiftingDate));
+    if (data.hasDateField) {
+      lines.push('Shifting Date: ' + (data.shiftingDate ? formatDisplayDate(data.shiftingDate) : 'Not specified'));
     }
     if (data.hasRequirementsField) {
       lines.push('Additional Requirements: ' + (data.requirements || 'None'));
@@ -105,6 +125,80 @@
 
     lines.push('Please share the estimated quotation.');
     return lines.join('\n');
+  }
+
+  function bindCurrentLocationButtons(form) {
+    var btns = form.querySelectorAll('.js-current-loc-btn');
+    Array.prototype.forEach.call(btns, function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-target-input');
+        var input = targetId ? document.getElementById(targetId) : null;
+        if (!input) {
+          return;
+        }
+        var wrapper = findFieldWrapper(input);
+        var hint = wrapper ? wrapper.querySelector('.sk-geo-hint') : null;
+        var setHint = function (msg) {
+          if (hint) {
+            hint.textContent = msg;
+          }
+        };
+
+        if (!window.navigator || !window.navigator.geolocation) {
+          setHint('Location detection not supported — please type your area or city.');
+          input.focus();
+          return;
+        }
+
+        var originalHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = 'Locating...';
+        setHint('');
+
+        window.navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            var lat = pos.coords.latitude.toFixed(5);
+            var lon = pos.coords.longitude.toFixed(5);
+            if (typeof window.fetch === 'function') {
+              window.fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon))
+                .then(function (resp) {
+                  return resp.ok ? resp.json() : null;
+                })
+                .then(function (json) {
+                  var addr = (json && json.address) || {};
+                  var parts = [
+                    addr.suburb || addr.neighbourhood || addr.road,
+                    addr.city || addr.town || addr.state_district,
+                    addr.state
+                  ].filter(Boolean);
+                  input.value = parts.length ? parts.join(', ') : 'Near ' + lat + ', ' + lon;
+                  validateField(input);
+                })
+                .catch(function () {
+                  input.value = 'Near ' + lat + ', ' + lon;
+                  validateField(input);
+                })
+                .finally(function () {
+                  btn.disabled = false;
+                  btn.innerHTML = originalHtml;
+                });
+            } else {
+              input.value = 'Near ' + lat + ', ' + lon;
+              validateField(input);
+              btn.disabled = false;
+              btn.innerHTML = originalHtml;
+            }
+          },
+          function () {
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+            setHint('Location permission declined — please enter your area or city.');
+            input.focus();
+          },
+          { enableHighAccuracy: false, timeout: 7000, maximumAge: 120000 }
+        );
+      });
+    });
   }
 
   function initQuotationForm(form) {
@@ -130,6 +224,8 @@
         // Ignore query parameter errors
       }
     }
+
+    bindCurrentLocationButtons(form);
 
     var trackedStart = false;
     var fields = form.querySelectorAll('input, select, textarea');
@@ -177,6 +273,8 @@
         return;
       }
 
+      var mobileEl = form.querySelector('[name="mobile"]');
+      var hasPrefixAddon = Boolean(mobileEl && mobileEl.closest && mobileEl.closest('.sk-input-group'));
       var emailEl = form.querySelector('[name="email"]');
       var typeEl = form.querySelector('[name="shiftingType"]');
       var dateEl = form.querySelector('[name="shiftingDate"], [name="preferredDate"]');
@@ -184,12 +282,13 @@
 
       var data = {
         fullName: form.querySelector('[name="fullName"]').value.trim(),
-        mobile: form.querySelector('[name="mobile"]').value.trim(),
+        mobile: normalizeMobileForMessage(mobileEl.value, hasPrefixAddon),
         hasEmailField: Boolean(emailEl),
         email: emailEl ? emailEl.value.trim() : '',
         shiftingType: typeEl ? typeEl.value.trim() : '',
         pickupLocation: form.querySelector('[name="pickupLocation"]').value.trim(),
         dropLocation: form.querySelector('[name="dropLocation"]').value.trim(),
+        hasDateField: Boolean(dateEl),
         shiftingDate: dateEl ? dateEl.value.trim() : '',
         hasRequirementsField: Boolean(reqEl),
         requirements: reqEl ? reqEl.value.trim() : ''
@@ -198,7 +297,7 @@
       var message = buildWhatsAppMessage(data);
       var waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
 
-      var container = form.closest('.sk-quote-container, .quotation-form-pane, .sk-popup-card') || form.parentElement;
+      var container = form.closest('.sk-quote-container, .quotation-form-pane, .sk-popup-card, .ref-form-card') || form.parentElement;
       var handoffBox = container ? container.querySelector('.whatsapp-handoff-box') : null;
       if (handoffBox) {
         var previewEl = handoffBox.querySelector('.whatsapp-preview-msg');

@@ -447,7 +447,7 @@ form[id] {
 }
 
 .brand-logo-img {
-  height: 52px;
+  height: 62px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -456,13 +456,13 @@ form[id] {
 
 @media (max-width: 991.98px) {
   .brand-logo-img {
-    height: 44px;
+    height: 50px;
   }
 }
 
 @media (max-width: 399.98px) {
   .brand-logo-img {
-    height: 36px;
+    height: 42px;
   }
 }
 
@@ -582,42 +582,87 @@ form[id] {
   }
 }
 
-/* 3. Two-Column Conversion Hero Section */
+/* 3. Full-Bleed Cargo Truck Background Hero + Reference Quote Card */
 .hero-redesign {
   position: relative;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
   background-color: var(--sk-navy-deep);
-  background-image:
-    radial-gradient(circle at 12% 18%, rgba(245, 130, 32, 0.14) 0%, transparent 42%),
-    linear-gradient(135deg, #08182B 0%, #102B49 58%, #15385E 100%);
   color: var(--sk-white);
-  padding: 2.5rem 0 3.25rem;
+  padding: 2.5rem 0 3rem;
   border-bottom: 4px solid var(--sk-orange);
   overflow: hidden;
 }
 
 @media (min-width: 992px) {
   .hero-redesign {
-    padding: 3.25rem 0 3.75rem;
+    min-height: 640px;
+    padding: 3.5rem 0;
+  }
+}
+
+.hero-bg-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-bg-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% center;
+  display: block;
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    98deg,
+    rgba(9, 27, 48, 0.90) 0%,
+    rgba(16, 43, 73, 0.72) 48%,
+    rgba(9, 27, 48, 0.52) 100%
+  );
+}
+
+@media (max-width: 991.98px) {
+  .hero-bg-media img {
+    object-position: 62% 24%;
+  }
+  .hero-bg-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(9, 27, 48, 0.84) 0%,
+      rgba(16, 43, 73, 0.72) 45%,
+      rgba(9, 27, 48, 0.88) 100%
+    );
   }
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
-  align-items: start;
+  gap: 1.75rem;
+  align-items: center;
 }
 
 @media (min-width: 992px) {
   .hero-grid {
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.08fr 0.92fr;
     gap: 2.25rem;
   }
 }
 
 @media (min-width: 1200px) {
   .hero-grid {
-    grid-template-columns: 1.18fr 0.82fr;
+    grid-template-columns: 1.12fr 0.88fr;
     gap: 2.75rem;
   }
 }
@@ -629,45 +674,47 @@ form[id] {
 
 .hero-title {
   color: var(--sk-white);
-  font-size: clamp(1.85rem, 3.8vw, 3.15rem);
+  font-size: clamp(1.9rem, 3.9vw, 3.2rem);
   font-weight: 800;
   line-height: 1.12;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.9rem;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
 }
 
 .hero-subtitle {
   font-family: var(--sk-font-heading);
-  font-size: clamp(1.02rem, 1.55vw, 1.24rem);
+  font-size: clamp(1.04rem, 1.55vw, 1.26rem);
   font-weight: 600;
   color: #FFC388;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.65rem;
 }
 
 .hero-supporting {
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.88);
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.92);
   margin-bottom: 1.35rem;
-  max-width: 56ch;
+  max-width: 54ch;
 }
 
 .hero-highlight-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.5rem;
 }
 
 .hero-highlight-pill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 0.42rem 0.82rem;
+  padding: 0.45rem 0.85rem;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: rgba(255, 255, 255, 0.94);
+  background-color: rgba(9, 27, 48, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
   font-size: 0.84rem;
   font-weight: 500;
+  backdrop-filter: blur(4px);
 }
 
 .hero-highlight-pill svg {
@@ -679,86 +726,211 @@ form[id] {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 1.5rem;
 }
 
-.hero-truck-showcase {
-  position: relative;
-  border-radius: var(--sk-radius-lg);
+/* Reference-Style Quotation Card (Hero + Popup) */
+.ref-form-card {
+  background-color: var(--sk-white);
+  color: var(--sk-text);
+  border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
-  background-color: #0B1F36;
+  box-shadow: 0 24px 54px rgba(4, 15, 28, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.hero-truck-showcase img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+.ref-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(120deg, #0D233D 0%, #16375E 100%);
+  border-bottom: 3px solid var(--sk-orange);
+  color: var(--sk-white);
+}
+
+.ref-form-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.ref-form-logo-pill {
+  flex-shrink: 0;
+  background-color: var(--sk-white);
+  padding: 4px 8px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  display: inline-flex;
+  align-items: center;
+}
+
+.ref-form-logo-pill img {
+  height: 40px;
+  width: auto;
   display: block;
 }
 
-.hero-truck-caption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  padding: 0.7rem 1.1rem;
-  background-color: rgba(9, 27, 48, 0.92);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.88);
+.ref-form-header h2 {
+  color: var(--sk-white);
+  font-size: 1.15rem;
+  line-height: 1.2;
+  margin-bottom: 0.15rem;
 }
 
-.hero-quote-card {
-  background-color: var(--sk-white);
-  color: var(--sk-text);
-  border-radius: var(--sk-radius-lg);
-  border-top: 5px solid var(--sk-orange);
-  padding: 1.65rem 1.5rem;
-  box-shadow: 0 24px 50px rgba(4, 15, 28, 0.34);
+.ref-form-header p {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0;
+}
+
+.ref-form-body {
+  padding: 1.15rem 1.25rem 1.25rem;
 }
 
 @media (max-width: 413.98px) {
-  .hero-quote-card {
-    padding: 1.25rem 1.05rem;
+  .ref-form-header {
+    padding: 0.85rem 1rem;
+  }
+  .ref-form-logo-pill img {
+    height: 34px;
+  }
+  .ref-form-header h2 {
+    font-size: 1.02rem;
+  }
+  .ref-form-body {
+    padding: 1rem;
   }
 }
 
-.hero-quote-card h2 {
-  font-size: 1.32rem;
-  margin-bottom: 0.25rem;
+.sk-input-group {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border: 1.5px solid #CBD5E1;
+  border-radius: var(--sk-radius-sm);
+  background-color: var(--sk-white);
+  overflow: hidden;
+  transition: border-color var(--sk-transition), box-shadow var(--sk-transition);
 }
 
-/* Mobile ordering: Headline + CTAs -> Compact Quotation Form -> Truck Photo */
-@media (max-width: 991.98px) {
-  .hero-copy-col {
-    order: 1;
-  }
-  .hero-form-col {
-    order: 2;
-  }
-  .hero-truck-col-mobile {
-    order: 3;
-  }
-  .hero-truck-desktop {
-    display: none;
-  }
+.sk-input-group:focus-within {
+  border-color: var(--sk-navy);
+  box-shadow: 0 0 0 3px rgba(16, 43, 73, 0.14);
 }
 
-@media (min-width: 992px) {
-  .hero-truck-col-mobile {
-    display: none;
-  }
-  .hero-form-col {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .hero-copy-col {
-    grid-column: 1;
-    grid-row: 1;
-  }
+.sk-input-group.is-invalid {
+  border-color: var(--sk-danger);
+}
+
+.sk-input-group .sk-group-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  padding: 0.62rem 0.72rem;
+  font-family: var(--sk-font-body);
+  font-size: 0.92rem;
+  color: var(--sk-text);
+  background: transparent;
+}
+
+.sk-input-group .sk-group-input:focus {
+  outline: none;
+}
+
+.sk-prefix-addon {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.68rem;
+  background-color: #F8FAFC;
+  border-right: 1px solid #CBD5E1;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--sk-navy);
+  flex-shrink: 0;
+}
+
+.sk-pin-addon {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 0.68rem;
+  color: #2563EB;
+  flex-shrink: 0;
+}
+
+.sk-current-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 0.62rem;
+  border: 0;
+  border-left: 1px solid #CBD5E1;
+  background-color: #FFFFFF;
+  color: var(--sk-navy);
+  font-family: var(--sk-font-heading);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--sk-transition), color var(--sk-transition);
+}
+
+.sk-current-btn:hover,
+.sk-current-btn:focus-visible {
+  background-color: var(--sk-bg-muted);
+  color: var(--sk-orange-dark-text);
+}
+
+.sk-geo-hint {
+  font-size: 0.75rem;
+  color: var(--sk-text-muted);
+  margin-top: 0.22rem;
+}
+
+.sk-note-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0.68rem 0.85rem;
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--sk-radius-sm);
+  font-size: 0.79rem;
+  color: var(--sk-text-muted);
+}
+
+.sk-note-banner svg {
+  color: #2563EB;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.btn-sk-whatsapp-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0.82rem 1.25rem;
+  font-family: var(--sk-font-heading);
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--sk-white);
+  background-color: #15803D;
+  border: 2px solid #15803D;
+  border-radius: var(--sk-radius-sm);
+  cursor: pointer;
+  transition: background-color var(--sk-transition), transform var(--sk-transition), box-shadow var(--sk-transition);
+}
+
+.btn-sk-whatsapp-submit:hover,
+.btn-sk-whatsapp-submit:focus-visible {
+  background-color: #166534;
+  border-color: #166534;
+  color: var(--sk-white);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(21, 128, 61, 0.26);
 }
 
 /* Editorial Service Spotlights */
@@ -1582,7 +1754,7 @@ form[id] {
 }
 
 .footer-logo-card img {
-  height: 56px;
+  height: 76px;
   width: auto;
   display: block;
 }
@@ -1846,13 +2018,12 @@ form[id] {
 
 .sk-popup-card {
   width: 100%;
-  max-width: 470px;
-  max-height: 90dvh;
+  max-width: 540px;
+  max-height: 92dvh;
   overflow-y: auto;
   background-color: var(--sk-white);
-  border-radius: var(--sk-radius-lg);
-  border-top: 5px solid var(--sk-orange);
-  box-shadow: 0 24px 56px rgba(9, 27, 48, 0.32);
+  border-radius: 16px;
+  box-shadow: 0 24px 56px rgba(9, 27, 48, 0.34);
   transform: translateY(14px) scale(0.98);
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1861,23 +2032,14 @@ form[id] {
   transform: translateY(0) scale(1);
 }
 
-.sk-popup-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.25rem 1.4rem 0.9rem;
-  border-bottom: 1px solid var(--sk-surface-border);
-}
-
 .sk-popup-close {
   width: 38px;
   height: 38px;
   flex-shrink: 0;
-  border-radius: 8px;
-  border: 1.5px solid var(--sk-surface-border);
-  background-color: var(--sk-bg-muted);
-  color: var(--sk-navy);
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--sk-white);
   font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
@@ -1887,20 +2049,7 @@ form[id] {
 }
 
 .sk-popup-close:hover {
-  background-color: var(--sk-navy);
-  border-color: var(--sk-navy);
-  color: var(--sk-white);
-}
-
-.sk-popup-body {
-  padding: 1.15rem 1.4rem 1.4rem;
-}
-
-@media (max-width: 413.98px) {
-  .sk-popup-head {
-    padding: 1rem 1.1rem 0.75rem;
-  }
-  .sk-popup-body {
-    padding: 1rem 1.1rem 1.15rem;
-  }
+  background-color: var(--sk-orange);
+  border-color: var(--sk-orange);
+  color: var(--sk-navy-deep);
 }
