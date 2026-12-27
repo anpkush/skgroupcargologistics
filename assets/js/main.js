@@ -1,5 +1,5 @@
 /**
- * SK Group Cargo Logistics — Navigation, 60s Quote Popup, Gallery & Interactive UI
+ * SK Group Cargo Logistics — Navigation, Instant & 60s Quote Popup, Gallery & UI
  */
 (function (window, document) {
   'use strict';
@@ -190,7 +190,6 @@
     var closeBtns = modal.querySelectorAll('.js-popup-close');
     var firstInput = modal.querySelector('input[name="fullName"]');
     var lastFocused = null;
-    var lastOtherFormActivity = 0;
 
     function safeGetSession(key) {
       try {
@@ -213,9 +212,6 @@
       if (active && !modal.contains(active) && active.closest('form, input, select, textarea')) {
         return true;
       }
-      if (Date.now() - lastOtherFormActivity < 20000) {
-        return true;
-      }
       var otherForms = document.querySelectorAll('form:not(#popup-quote-form)');
       for (var i = 0; i < otherForms.length; i++) {
         var fields = otherForms[i].querySelectorAll('input, textarea');
@@ -228,7 +224,25 @@
       return false;
     }
 
-    function openPopup() {
+    function showModal(source) {
+      safeSetSession(POPUP_SHOWN_KEY, '1');
+      lastFocused = document.activeElement;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      if (window.SKTracking) {
+        window.SKTracking.track('popup_shown', { trigger: source || 'auto_60s', page: window.location.pathname });
+      }
+      if (firstInput) {
+        window.setTimeout(function () {
+          firstInput.focus();
+        }, 60);
+      }
+    }
+
+    function openPopupAuto() {
+      if (modal.classList.contains('is-open')) {
+        return;
+      }
       if (safeGetSession(POPUP_SHOWN_KEY) === '1' || safeGetSession(QUOTE_COMPLETED_KEY) === '1') {
         return;
       }
@@ -239,18 +253,11 @@
       if (lightbox && lightbox.classList.contains('is-open')) {
         return;
       }
-      safeSetSession(POPUP_SHOWN_KEY, '1');
-      lastFocused = document.activeElement;
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      if (window.SKTracking) {
-        window.SKTracking.track('popup_shown', { page: window.location.pathname });
-      }
-      if (firstInput) {
-        window.setTimeout(function () {
-          firstInput.focus();
-        }, 60);
-      }
+      showModal('auto_60s');
+    }
+
+    function openPopupManual() {
+      showModal('manual_cta');
     }
 
     function closePopup(reason) {
@@ -268,15 +275,20 @@
       }
     }
 
-    document.addEventListener('input', function (event) {
-      if (event.target.closest('form') && !modal.contains(event.target)) {
-        lastOtherFormActivity = Date.now();
-      }
-    });
+    window.SKQuotePopup = {
+      open: openPopupManual,
+      close: closePopup
+    };
 
-    document.addEventListener('focusin', function (event) {
-      if (event.target.closest('form') && !modal.contains(event.target)) {
-        lastOtherFormActivity = Date.now();
+    document.addEventListener('click', function (event) {
+      var openTrigger = event.target.closest('[data-open-quote-popup]');
+      if (openTrigger) {
+        event.preventDefault();
+        openPopupManual();
+        return;
+      }
+      if (event.target === modal || event.target.closest('.js-popup-close')) {
+        closePopup(event.target === modal ? 'backdrop' : 'close_button');
       }
     });
 
@@ -290,12 +302,6 @@
       });
     });
 
-    modal.addEventListener('click', function (event) {
-      if (event.target === modal) {
-        closePopup('backdrop');
-      }
-    });
-
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && modal.classList.contains('is-open')) {
         closePopup('escape_key');
@@ -303,14 +309,7 @@
     });
 
     if (safeGetSession(POPUP_SHOWN_KEY) !== '1' && safeGetSession(QUOTE_COMPLETED_KEY) !== '1') {
-      var scheduleTimer = function () {
-        window.setTimeout(openPopup, 60000);
-      };
-      if (document.readyState === 'complete') {
-        scheduleTimer();
-      } else {
-        window.addEventListener('load', scheduleTimer, { once: true });
-      }
+      window.setTimeout(openPopupAuto, 60000);
     }
   }
 
