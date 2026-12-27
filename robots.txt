@@ -1,0 +1,7 @@
+# robots.txt for SK Group Cargo Logistics
+# Update Sitemap URL below once the production domain is finalized.
+
+User-agent: *
+Allow: /
+
+# Sitemap: https://REPLACE_WITH_FINAL_DOMAIN/sitemap.xml
