@@ -1,17 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated for https://skgroupcargologistics.netlify.app by scripts/generate-sitemap.mjs -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://skgroupcargologistics.netlify.app/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/hero-truck.webp</image:loc>
+      <image:caption>SK Group Cargo Logistics branded white and red truck and uniformed team member holding an SK Group moving box</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-household-shifting-sm.webp</image:loc>
+      <image:caption>SK Group Cargo Logistics crew wrapping a sofa and side table in bubble wrap and stretch film inside a residence</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-office-relocation-sm.webp</image:loc>
+      <image:caption>Office relocation specialists wrapping computer monitors in bubble wrap and loading archive boxes onto a cart</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-car-transportation-sm.webp</image:loc>
+      <image:caption>Modern car carrier truck securing passenger sedans with wheel straps on an Indian highway</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-bike-transportation-sm.webp</image:loc>
+      <image:caption>Motorcycle wrapped in white EPE foam sheets, bubble wrap, and corrugated cardboard on a wooden pallet base</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-packing-moving-sm.webp</image:loc>
+      <image:caption>Trained packer wearing gloves cushioning ceramic bowls and glassware with bubble wrap and kraft paper inside a partitioned box</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-loading-unloading-sm.webp</image:loc>
+      <image:caption>Two logistics crew members loading uniform corrugated boxes using a hand trolley up a ramp into a closed cargo truck</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-local-shifting-sm.webp</image:loc>
+      <image:caption>Closed-container shifting truck parked outside a modern residential complex with crew staging wrapped furniture on a dolly</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-domestic-relocation-sm.webp</image:loc>
+      <image:caption>Long-haul navy and white closed-container SK cargo truck cruising smoothly on an Indian national highway</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/about-team.webp</image:loc>
+      <image:caption>SK Group Cargo Logistics crew inspecting and taping corrugated cartons inside the dispatch bay</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skgroupcargologistics.netlify.app/about/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/about-team.webp</image:loc>
+      <image:caption>SK Group Cargo Logistics crew packing and inspecting moving boxes</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skgroupcargologistics.netlify.app/contact/</loc>
@@ -30,24 +75,76 @@
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/hero-truck-800.webp</image:loc>
+      <image:caption>SK Group Cargo Logistics branded navy blue and white closed-container cargo truck on an expressway</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/about-team-sm.webp</image:loc>
+      <image:caption>SK Group Cargo Logistics moving crew taping and stacking corrugated cartons on wooden pallets</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-household-shifting-sm.webp</image:loc>
+      <image:caption>Crew wrapping sofa and wooden side table in bubble wrap and corner protectors</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-packing-moving-sm.webp</image:loc>
+      <image:caption>Gloved packing specialist cushioning white ceramic bowl with bubble wrap and kraft paper</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-office-relocation-sm.webp</image:loc>
+      <image:caption>Office relocation staff wrapping desktop monitors in bubble wrap beside archive boxes</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-car-transportation-sm.webp</image:loc>
+      <image:caption>Car carrier truck transporting secured passenger sedans on an Indian highway</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-bike-transportation-sm.webp</image:loc>
+      <image:caption>Motorcycle wrapped in EPE foam sheets and corrugated cardboard on a wooden pallet</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-loading-unloading-sm.webp</image:loc>
+      <image:caption>Cargo crew using a steel hand trolley to load sealed boxes onto a closed truck ramp</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-local-shifting-sm.webp</image:loc>
+      <image:caption>Closed-container shifting truck parked outside an apartment tower with wrapped cartons on a dolly</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-domestic-relocation-sm.webp</image:loc>
+      <image:caption>Long-haul closed-container cargo truck driving along a multi-lane Indian national highway</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skgroupcargologistics.netlify.app/packers-and-movers-in-kamothe/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-local-shifting.webp</image:loc>
+      <image:caption>Closed-container shifting truck parked at a residential apartment driveway ready for Kamothe moving pickup</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skgroupcargologistics.netlify.app/packers-and-movers-in-mumbai/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/hero-truck.webp</image:loc>
+      <image:caption>SK Group Cargo Logistics branded container truck operating Mumbai to All Over India highway relocations</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skgroupcargologistics.netlify.app/packers-and-movers-in-navi-mumbai/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/about-team.webp</image:loc>
+      <image:caption>SK Group Cargo Logistics crew packing and sealing corrugated boxes for Navi Mumbai relocation</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skgroupcargologistics.netlify.app/privacy-policy/</loc>
@@ -72,54 +169,214 @@
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-household-shifting-sm.webp</image:loc>
+      <image:caption>SK Group Cargo Logistics crew wrapping a sofa and side table in bubble wrap and stretch film inside a residence</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-office-relocation-sm.webp</image:loc>
+      <image:caption>Office relocation specialists wrapping computer monitors in bubble wrap and loading archive boxes onto a cart</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-car-transportation-sm.webp</image:loc>
+      <image:caption>Modern car carrier truck securing passenger sedans with wheel straps on an Indian highway</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-bike-transportation-sm.webp</image:loc>
+      <image:caption>Motorcycle wrapped in white EPE foam sheets, bubble wrap, and corrugated cardboard on a wooden pallet base</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-packing-moving-sm.webp</image:loc>
+      <image:caption>Trained packer wearing gloves cushioning ceramic bowls and glassware with bubble wrap and kraft paper inside a partitioned box</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-loading-unloading-sm.webp</image:loc>
+      <image:caption>Two logistics crew members loading uniform corrugated boxes using a hand trolley up a ramp into a closed cargo truck</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-local-shifting-sm.webp</image:loc>
+      <image:caption>Closed-container shifting truck parked outside a modern residential complex with crew staging wrapped furniture on a dolly</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-domestic-relocation-sm.webp</image:loc>
+      <image:caption>Long-haul navy and white closed-container SK cargo truck cruising smoothly on an Indian national highway</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skgroupcargologistics.netlify.app/services/bike-transportation/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-bike-transportation.webp</image:loc>
+      <image:caption>Motorcycle wrapped in white EPE foam sheets, bubble wrap, and corrugated cardboard on a wooden pallet base</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-car-transportation-sm.webp</image:loc>
+      <image:caption>Modern car carrier truck securing passenger sedans with wheel straps on an Indian highway</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-packing-moving-sm.webp</image:loc>
+      <image:caption>Trained packer wearing gloves cushioning ceramic bowls and glassware with bubble wrap and kraft paper inside a partitioned box</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-domestic-relocation-sm.webp</image:loc>
+      <image:caption>Long-haul navy and white closed-container SK cargo truck cruising smoothly on an Indian national highway</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skgroupcargologistics.netlify.app/services/car-transportation/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-car-transportation.webp</image:loc>
+      <image:caption>Modern car carrier truck securing passenger sedans with wheel straps on an Indian highway</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-bike-transportation-sm.webp</image:loc>
+      <image:caption>Motorcycle wrapped in white EPE foam sheets, bubble wrap, and corrugated cardboard on a wooden pallet base</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-domestic-relocation-sm.webp</image:loc>
+      <image:caption>Long-haul navy and white closed-container SK cargo truck cruising smoothly on an Indian national highway</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-household-shifting-sm.webp</image:loc>
+      <image:caption>SK Group Cargo Logistics crew wrapping a sofa and side table in bubble wrap and stretch film inside a residence</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skgroupcargologistics.netlify.app/services/domestic-relocation/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-domestic-relocation.webp</image:loc>
+      <image:caption>Long-haul navy and white closed-container SK cargo truck cruising smoothly on an Indian national highway</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-household-shifting-sm.webp</image:loc>
+      <image:caption>SK Group Cargo Logistics crew wrapping a sofa and side table in bubble wrap and stretch film inside a residence</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-car-transportation-sm.webp</image:loc>
+      <image:caption>Modern car carrier truck securing passenger sedans with wheel straps on an Indian highway</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-bike-transportation-sm.webp</image:loc>
+      <image:caption>Motorcycle wrapped in white EPE foam sheets, bubble wrap, and corrugated cardboard on a wooden pallet base</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skgroupcargologistics.netlify.app/services/household-shifting/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-household-shifting.webp</image:loc>
+      <image:caption>SK Group Cargo Logistics crew wrapping a sofa and side table in bubble wrap and stretch film inside a residence</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-packing-moving-sm.webp</image:loc>
+      <image:caption>Trained packer wearing gloves cushioning ceramic bowls and glassware with bubble wrap and kraft paper inside a partitioned box</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-local-shifting-sm.webp</image:loc>
+      <image:caption>Closed-container shifting truck parked outside a modern residential complex with crew staging wrapped furniture on a dolly</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-domestic-relocation-sm.webp</image:loc>
+      <image:caption>Long-haul navy and white closed-container SK cargo truck cruising smoothly on an Indian national highway</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skgroupcargologistics.netlify.app/services/loading-unloading/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-loading-unloading.webp</image:loc>
+      <image:caption>Two logistics crew members loading uniform corrugated boxes using a hand trolley up a ramp into a closed cargo truck</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-packing-moving-sm.webp</image:loc>
+      <image:caption>Trained packer wearing gloves cushioning ceramic bowls and glassware with bubble wrap and kraft paper inside a partitioned box</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-household-shifting-sm.webp</image:loc>
+      <image:caption>SK Group Cargo Logistics crew wrapping a sofa and side table in bubble wrap and stretch film inside a residence</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-local-shifting-sm.webp</image:loc>
+      <image:caption>Closed-container shifting truck parked outside a modern residential complex with crew staging wrapped furniture on a dolly</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skgroupcargologistics.netlify.app/services/local-shifting/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-local-shifting.webp</image:loc>
+      <image:caption>Closed-container shifting truck parked outside a modern residential complex with crew staging wrapped furniture on a dolly</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-household-shifting-sm.webp</image:loc>
+      <image:caption>SK Group Cargo Logistics crew wrapping a sofa and side table in bubble wrap and stretch film inside a residence</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-loading-unloading-sm.webp</image:loc>
+      <image:caption>Two logistics crew members loading uniform corrugated boxes using a hand trolley up a ramp into a closed cargo truck</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-packing-moving-sm.webp</image:loc>
+      <image:caption>Trained packer wearing gloves cushioning ceramic bowls and glassware with bubble wrap and kraft paper inside a partitioned box</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skgroupcargologistics.netlify.app/services/office-relocation/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-office-relocation.webp</image:loc>
+      <image:caption>Office relocation specialists wrapping computer monitors in bubble wrap and loading archive boxes onto a cart</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-packing-moving-sm.webp</image:loc>
+      <image:caption>Trained packer wearing gloves cushioning ceramic bowls and glassware with bubble wrap and kraft paper inside a partitioned box</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-loading-unloading-sm.webp</image:loc>
+      <image:caption>Two logistics crew members loading uniform corrugated boxes using a hand trolley up a ramp into a closed cargo truck</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-domestic-relocation-sm.webp</image:loc>
+      <image:caption>Long-haul navy and white closed-container SK cargo truck cruising smoothly on an Indian national highway</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skgroupcargologistics.netlify.app/services/packing-moving/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-packing-moving.webp</image:loc>
+      <image:caption>Trained packer wearing gloves cushioning ceramic bowls and glassware with bubble wrap and kraft paper inside a partitioned box</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-household-shifting-sm.webp</image:loc>
+      <image:caption>SK Group Cargo Logistics crew wrapping a sofa and side table in bubble wrap and stretch film inside a residence</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-loading-unloading-sm.webp</image:loc>
+      <image:caption>Two logistics crew members loading uniform corrugated boxes using a hand trolley up a ramp into a closed cargo truck</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://skgroupcargologistics.netlify.app/assets/images/service-office-relocation-sm.webp</image:loc>
+      <image:caption>Office relocation specialists wrapping computer monitors in bubble wrap and loading archive boxes onto a cart</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skgroupcargologistics.netlify.app/terms-and-conditions/</loc>

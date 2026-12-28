@@ -51,6 +51,37 @@ function getPriorityAndFreq(relRoute) {
   return { priority: '0.8', changefreq: 'monthly' };
 }
 
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function collectPageImages(html, baseUrl, relRoute) {
+  const seen = new Set();
+  const images = [];
+  const pageDirRoute = relRoute ? `/${relRoute}` : '/';
+  const imgRegex = /<img\b[^>]*\bsrc="([^"]+)"[^>]*>/gi;
+  let m;
+  while ((m = imgRegex.exec(html)) !== null) {
+    const src = m[1].trim();
+    if (!src || src.startsWith('data:') || src.endsWith('.svg') || src.includes('logo-')) continue;
+    const altMatch = m[0].match(/\balt="([^"]*)"/i);
+    const alt = altMatch ? altMatch[1].trim() : '';
+    if (!alt) continue;
+    const resolved = path.posix.normalize(path.posix.join(pageDirRoute, src));
+    const absUrl = `${baseUrl}${resolved}`;
+    if (seen.has(absUrl)) continue;
+    seen.add(absUrl);
+    images.push({ loc: absUrl, caption: alt });
+    if (images.length >= 10) break;
+  }
+  return images;
+}
+
 export function generateSitemap() {
   const configuredDomain = readConfigDomain();
   const baseUrl = configuredDomain || 'https://REPLACE_WITH_FINAL_DOMAIN';
@@ -70,13 +101,15 @@ export function generateSitemap() {
     const stat = fs.statSync(absFile);
     const lastmod = stat.mtime.toISOString().slice(0, 10);
     const { priority, changefreq } = getPriorityAndFreq(relRoute);
+    const images = collectPageImages(html, baseUrl, relRoute);
 
     urlEntries.push({
       loc: `${baseUrl}/${relRoute}`,
       lastmod,
       changefreq,
       priority,
-      relRoute
+      relRoute,
+      images
     });
   }
 
@@ -87,14 +120,22 @@ export function generateSitemap() {
   });
 
   const xmlUrls = urlEntries
-    .map(
-      (u) => `  <url>
-    <loc>${u.loc}</loc>
+    .map((u) => {
+      const imageTags = u.images
+        .map(
+          (img) => `    <image:image>
+      <image:loc>${escapeXml(img.loc)}</image:loc>
+      <image:caption>${escapeXml(img.caption)}</image:caption>
+    </image:image>`
+        )
+        .join('\n');
+      return `  <url>
+    <loc>${escapeXml(u.loc)}</loc>
     <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
-  </url>`
-    )
+    <priority>${u.priority}</priority>${imageTags ? `\n${imageTags}` : ''}
+  </url>`;
+    })
     .join('\n');
 
   const headerNote = configuredDomain
@@ -107,7 +148,8 @@ export function generateSitemap() {
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 ${headerNote}
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${xmlUrls}
 </urlset>
 `;

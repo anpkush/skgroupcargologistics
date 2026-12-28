@@ -78,9 +78,21 @@ for (const absFile of htmlFiles) {
         if (types.includes('WebSite')) {
           node.url = `${rawDomain}/`;
         }
+        if (types.includes('WebPage') || types.includes('AboutPage') || types.includes('ContactPage') || types.includes('CollectionPage') || types.includes('ImageGallery')) {
+          node.url = fullPageUrl;
+          node.primaryImageOfPage = { '@type': 'ImageObject', url: ogImgUrl };
+        }
         if (types.includes('LocalBusiness') || types.includes('MovingCompany')) {
           node.url = `${rawDomain}/`;
           node.image = ogImgUrl;
+          if (node.hasOfferCatalog && Array.isArray(node.hasOfferCatalog.itemListElement)) {
+            node.hasOfferCatalog.itemListElement.forEach((offer) => {
+              if (offer.itemOffered && offer.itemOffered.name) {
+                const slug = offer.itemOffered.name.toLowerCase().replace(/\s+and\s+/g, '-').replace(/\s+/g, '-');
+                offer.itemOffered.url = `${rawDomain}/services/${slug}/`;
+              }
+            });
+          }
         }
         if (types.includes('BreadcrumbList') && Array.isArray(node.itemListElement)) {
           node.itemListElement = node.itemListElement.map((el, idx, arr) => {
